@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "enabled": true
+    }
+  }
+}

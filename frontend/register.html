@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifePilot - Register</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>LifePilot</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Auth</a></li>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Tasks</a></li>
+                    <li><a href="#">Daily Track</a></li>
+                    <li><a href="#">Profile</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="user-profile">
+                    <span class="user-name">Welcome,</span>
+                    <span class="user-initials">JP</span>
+                </div>
+            </header>
+
+            <!-- Auth Screen -->
+            <section class="auth-screen">
+                <h2>Register</h2>
+                <form id="register-form">
+                    <div class="form-row">
+                        <label>Name:</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Email:</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Password:</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <button type="submit" class="btn" id="register-btn">Create Account</button>
+                    <div id="register-error" style="color: var(--error-red); margin-top: 10px; display: none;">Registration failed</div>
+                </form>
+                <div class="divider">or</div>
+                <button class="btn" onclick="window.location.href='login.html'">Sign In</button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Register form handler
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            
+            // Send to API
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ name, email, password })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                // Registration successful - login automatically and redirect
+                window.location.href = '/';
+            } else {
+                // Show error
+                document.getElementById('register-error').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifePilot - Login</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>LifePilot</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Auth</a></li>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Tasks</a></li>
+                    <li><a href="#">Daily Track</a></li>
+                    <li><a href="#">Profile</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="user-profile">
+                    <span class="user-name">Welcome,</span>
+                    <span class="user-initials">JP</span>
+                </div>
+            </header>
+
+            <!-- Auth Screen -->
+            <section class="auth-screen">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <div class="form-row">
+                        <label>Email:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Password:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn" id="login-btn">Sign In</button>
+                    <div id="login-error" style="color: var(--error-red); margin-top: 10px; display: none;">Invalid credentials</div>
+                </form>
+                <div class="divider">or</div>
+                <button class="btn" onclick="window.location.href='register.html'">Create Account</button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Login form handler
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Send to API
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, password })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                // Login successful - cookie set, redirect to dashboard
+                window.location.href = '/';
+            } else {
+                // Show error
+                document.getElementById('login-error').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
