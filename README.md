@@ -1,76 +1,133 @@
-# LifePilot
+# LifePilot - Smart Personal Life Management System
 
-**LifePilot** is a personal productivity and life management application designed to help you track goals, habits, and daily activities all in one place.
+A web app to plan daily tasks and track water, sleep, study and workouts, with streaks and weekly analytics.
 
-## Table of Contents
+**Frontend:** HTML, CSS, JavaScript | **Backend:** C++17 | **Database:** MySQL 8
 
-- [About](#about)
-- [Features](#features)
-- [Getting Started](#getting-started)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
+## Screenshots
 
-## About
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
 
-LifePilot helps you take control of your personal development by providing tools to:
-- Set and track goals
-- Build and maintain habits
-- Monitor daily activities
-- Visualize progress over time
+| Login | Create account |
+|---|---|
+| ![Login](docs/screenshots/login.png) | ![Create account](docs/screenshots/register.png) |
+
+| Tasks | Daily tracking |
+|---|---|
+| ![Tasks](docs/screenshots/tasks.png) | ![Daily tracking](docs/screenshots/daily-track.png) |
+
+| Analytics | Goals |
+|---|---|
+| ![Analytics](docs/screenshots/analytics.png) | ![Goals](docs/screenshots/goals.png) |
+
+### Profile
+![Profile](docs/screenshots/profile.png)
 
 ## Features
 
-- **Goal Tracking**: Set SMART goals and monitor progress
-- **Habit Builder**: Create lasting habits with streaks and analytics
-- **Activity Log**: Log daily tasks and activities
-- **Progress Visualization**: Charts and graphs to see your growth
-- **Cross-Platform**: Works on web, desktop, and mobile
+- Register, login, logout
+- Daily tasks: add, edit, delete, complete
+- Task streak: current streak, best streak and last 7 days
+- Water, sleep, study and workout tracking with 7-day history
+- Personal goals for water, sleep, study and workouts
+- Dashboard with overall progress for today
+- Weekly analytics charts
+- Profile: change name and password
+- Dark and light theme, responsive layout for mobile
 
-## Getting Started
+## Tech stack
 
-### Prerequisites
+| Part | Used |
+|---|---|
+| Frontend | HTML5, CSS3, plain JavaScript |
+| Backend | C++17, [cpp-httplib](https://github.com/yhirose/cpp-httplib), [nlohmann/json](https://github.com/nlohmann/json) |
+| Database | MySQL 8.0 (MySQL C API) |
+| Security | [libsodium](https://libsodium.org) (Argon2id) |
+| Build | CMake, MinGW g++ |
 
-- Node.js >= 14.x
-- npm >= 6.x or yarn >= 1.22.x
+## Security
 
-### Installation
+- Passwords are stored as Argon2id hashes
+- All database queries with user input use prepared statements
+- Session token in an `HttpOnly`, `SameSite=Strict` cookie; only its SHA-256 hash is stored
+- Each user can read and change only their own data
+- Input is validated on the server
+- The app connects with a limited database user; the password comes from the `DB_PASSWORD` environment variable
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/lifepilot.git
+An automated script ([tests/security/security-test.ps1](tests/security/security-test.ps1)) runs 35 checks covering authentication, user data isolation and input validation. Start the server, then run:
 
-# Navigate to the project directory
-cd lifepilot
-
-# Install dependencies
-npm install
-# or
-yarn install
-
-# Start the development server
-npm run dev
-# or
-yarn dev
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tests\security\security-test.ps1
 ```
 
-## Usage
+The script creates dummy accounts, so run it only on a local development database.
 
-Once the application is running, you can:
-- Sign up or log in to your account
-- Create your first goal or habit
-- Start logging daily activities
-- Track your progress over time
+## Setup (Windows)
 
-## Contributing
+### 1. Requirements
 
-We love contributions! Please read our [Contributing Guide](CONTRIBUTING.md) for details on how to submit pull requests, report issues, and propose new features.
+CMake, MinGW-w64 g++ and MySQL Server 8.0 (default install path).
 
-## License
+### 2. Libraries
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+These are not included in the repository:
 
----
+- `json.hpp` (nlohmann/json 3.12.0) in `backend/third_party/nlohmann/`
+- libsodium MinGW build, extracted so that `backend/third_party/libsodium/libsodium-win64/` exists
 
-Built with ❤️ to help you live more intentionally.
+### 3. Database
+
+In the MySQL client, as an admin user:
+
+```sql
+CREATE DATABASE lifepilot;
+CREATE USER 'lifepilot_user'@'localhost' IDENTIFIED BY 'choose-your-password';
+GRANT SELECT, INSERT, UPDATE, DELETE ON lifepilot.* TO 'lifepilot_user'@'localhost';
+USE lifepilot;
+SOURCE database/migrations/001_baseline.sql
+SOURCE database/migrations/004_add_features.sql
+SOURCE database/migrations/005_goals.sql
+```
+
+Start the MySQL client from the project folder so the file paths work.
+
+### 4. Run
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run.ps1
+```
+
+Enter the app database password, then open <http://localhost:8080/login.html>.
+
+## API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/register`, `/api/login`, `/api/logout` | Authentication |
+| GET | `/api/me` | Current user |
+| GET, POST | `/api/tasks` | List and create tasks |
+| PUT, DELETE | `/api/tasks/{id}` | Update and delete a task |
+| GET, PUT | `/api/tracking` | Daily tracking and 7-day history |
+| PUT | `/api/goals` | Save goals |
+| GET, PUT | `/api/profile` | View profile, change name |
+| PUT | `/api/password` | Change password |
+| GET | `/api/health`, `/api/health/db` | Health checks |
+
+## Project structure
+
+```
+backend/src/main.cpp    C++ server and API
+frontend/               Web pages, styles and scripts
+database/migrations/    SQL files, run in number order
+tests/security/         Security test script
+run.ps1                 Build and run
+```
+
+## Future improvements
+
+- Limit repeated login attempts
+- HTTPS and `Secure` cookie for deployment
+- Cleanup of expired sessions
+- Split the backend into separate files and add unit tests
+- Monthly analytics and online hosting
