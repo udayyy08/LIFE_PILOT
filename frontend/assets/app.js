@@ -59,8 +59,8 @@ function updateOverall() {
     if (!tasksLoaded || !dayRatios) return;
     const parts = taskRatio === null ? dayRatios : [taskRatio, ...dayRatios];
     const percent = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100);
-    document.getElementById('overall-text').textContent = percent + '% completed';
-    document.getElementById('overall-fill').style.width = percent + '%';
+    document.getElementById('overall-text').textContent = percent + '%';
+    document.getElementById('overall-ring').style.strokeDashoffset = 100 - percent;
 }
 
 const form = document.getElementById('task-form');
@@ -154,6 +154,7 @@ function renderSummary() {
         todays.length ? `${done} / ${todays.length} completed` : 'No tasks for today';
     document.getElementById('task-fill').style.width =
         todays.length ? `${(done / todays.length) * 100}%` : '0%';
+    renderStreak(tasks);
     taskRatio = todays.length ? done / todays.length : null;
     tasksLoaded = true;
     updateOverall();

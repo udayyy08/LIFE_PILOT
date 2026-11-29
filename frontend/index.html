@@ -4,20 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LifePilot - Dashboard</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/theme.js"></script>
 </head>
 <body>
     <div class="app">
         <aside class="sidebar">
-            <div class="logo">LifePilot</div>
+            <div class="logo"><span data-icon="logo"></span>LifePilot</div>
             <nav>
                 <ul>
-                    <li><a href="#dashboard" data-section="dashboard" class="active">Dashboard</a></li>
-                    <li><a href="#tasks" data-section="tasks">Tasks</a></li>
-                    <li><a href="#daily-tracking" data-section="daily-tracking">Daily Track</a></li>
-                    <li><a href="#analytics" data-section="analytics">Analytics</a></li>
-                    <li><a href="#goals" data-section="goals">Goals</a></li>
-                    <li><a href="#profile" data-section="profile">Profile</a></li>
+                    <li><a href="#dashboard" data-section="dashboard" class="active"><span data-icon="grid"></span><span>Dashboard</span></a></li>
+                    <li><a href="#tasks" data-section="tasks"><span data-icon="check"></span><span>Tasks</span></a></li>
+                    <li><a href="#daily-tracking" data-section="daily-tracking"><span data-icon="pulse"></span><span>Daily Track</span></a></li>
+                    <li><a href="#analytics" data-section="analytics"><span data-icon="chart"></span><span>Analytics</span></a></li>
+                    <li><a href="#goals" data-section="goals"><span data-icon="target"></span><span>Goals</span></a></li>
+                    <li><a href="#profile" data-section="profile"><span data-icon="user"></span><span>Profile</span></a></li>
                 </ul>
             </nav>
         </aside>
@@ -28,46 +30,69 @@
                     <span class="user-initials" id="user-initials"></span>
                     <span class="user-name" id="user-name">Loading...</span>
                 </div>
-                <button type="button" class="btn-small" id="logout-btn">Logout</button>
+                <div class="header-actions">
+                    <button type="button" class="icon-button" data-theme-toggle aria-label="Switch light or dark theme" title="Light / Dark">
+                        <span class="show-dark" data-icon="sun"></span><span class="show-light" data-icon="moon"></span>
+                    </button>
+                    <button type="button" class="logout" id="logout-btn"><span data-icon="logout"></span><span>Logout</span></button>
+                </div>
             </header>
 
             <section id="dashboard">
-                <h1 class="section-title">Dashboard</h1>
-                <p class="today" id="today"></p>
+                <div class="hero-row">
+                    <div class="card hero">
+                        <div>
+                            <p class="today" id="today"></p>
+                            <h1 id="greeting">Dashboard</h1>
+                            <p>Your day, on course. Overall progress for today.</p>
+                        </div>
+                        <div class="ring">
+                            <svg viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="ring-track" cx="60" cy="60" r="50"/>
+                                <circle class="ring-fill" id="overall-ring" cx="60" cy="60" r="50" pathLength="100"/>
+                            </svg>
+                            <strong id="overall-text">...</strong>
+                        </div>
+                    </div>
+                    <div class="card streak" id="streak-card">
+                        <div class="streak-top">
+                            <span class="flame" data-icon="flame"></span>
+                            <p><strong id="streak-count">0</strong> <span>day streak</span></p>
+                        </div>
+                        <ul class="streak-week" id="streak-week"></ul>
+                        <p id="streak-hint">Loading...</p>
+                        <p class="streak-best">Best streak: <span id="streak-best">0</span></p>
+                    </div>
+                </div>
                 <div class="grid">
                 <div class="card task-card">
-                    <h2>Overall Progress (today)</h2>
-                    <p id="overall-text">Loading...</p>
-                    <div class="progress-bar"><div class="progress-fill" id="overall-fill"></div></div>
-                </div>
-                <div class="card task-card">
-                    <h2>Today's Tasks</h2>
+                    <h2><span class="chip" data-icon="check"></span>Today's Tasks</h2>
                     <p id="task-summary">Loading...</p>
                     <div class="progress-bar"><div class="progress-fill" id="task-fill"></div></div>
                 </div>
-                <div class="card water-progress">
-                    <h2>Water Intake</h2>
-                    <p>Today: <span id="water-today">0</span> / <span id="water-goal">8</span> glasses</p>
+                <div class="card metric water-progress">
+                    <h2><span class="chip" data-icon="drop"></span>Water Intake</h2>
+                    <p class="big"><span id="water-today">0</span> <small>/ <span id="water-goal">8</span> glasses</small></p>
                     <div class="progress-bar"><div class="progress-fill" id="water-fill"></div></div>
                     <p class="no-data" id="water-empty">No data yet</p>
                 </div>
-                <div class="card sleep-card">
-                    <h2>Sleep</h2>
-                    <p>Today: <span id="sleep-today">0</span> / <span id="sleep-goal">8</span> hours</p>
+                <div class="card metric sleep-card">
+                    <h2><span class="chip" data-icon="bed"></span>Sleep</h2>
+                    <p class="big"><span id="sleep-today">0</span> <small>/ <span id="sleep-goal">8</span> hours</small></p>
                     <div class="progress-bar"><div class="progress-fill" id="sleep-fill"></div></div>
                     <p class="no-data" id="sleep-empty">No data yet</p>
                 </div>
-                <div class="card study-card">
-                    <h2>Study</h2>
-                    <p>Today: <span id="study-today">0</span> / <span id="study-goal">2</span> hours</p>
+                <div class="card metric study-card">
+                    <h2><span class="chip" data-icon="book"></span>Study</h2>
+                    <p class="big"><span id="study-today">0</span> <small>/ <span id="study-goal">2</span> hours</small></p>
                     <div class="progress-bar"><div class="progress-fill" id="study-fill"></div></div>
                     <p class="no-data" id="study-empty">No data yet</p>
                 </div>
-                <div class="card workout-card">
-                    <h2>Workout</h2>
-                    <p id="workout-today">Today: not recorded</p>
-                    <p>Last 7 days: <span id="workout-week">0</span> / <span id="workout-goal">3</span> workouts</p>
+                <div class="card metric workout-card">
+                    <h2><span class="chip" data-icon="dumbbell"></span>Workout</h2>
+                    <p class="big"><span id="workout-week">0</span> <small>/ <span id="workout-goal">3</span> in last 7 days</small></p>
                     <div class="progress-bar"><div class="progress-fill" id="workout-fill"></div></div>
+                    <p class="no-data" id="workout-today">Today: not recorded</p>
                 </div>
                 </div>
             </section>
@@ -178,6 +203,8 @@
         </main>
     </div>
 
+    <script src="/assets/icons.js"></script>
+    <script src="/assets/streak.js"></script>
     <script src="/assets/app.js"></script>
     <script src="/assets/analytics.js"></script>
     <script src="/assets/account.js"></script>

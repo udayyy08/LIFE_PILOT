@@ -4,83 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LifePilot - Login</title>
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/theme.js"></script>
 </head>
-<body>
-    <div class="app">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="logo">
-                <span>LifePilot</span>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#" class="active">Auth</a></li>
-                    <li><a href="#">Dashboard</a></li>
-                    <li><a href="#">Tasks</a></li>
-                    <li><a href="#">Daily Track</a></li>
-                    <li><a href="#">Profile</a></li>
-                </ul>
-            </nav>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="header">
-                <div class="user-profile">
-                    <span class="user-name">Welcome,</span>
-                    <span class="user-initials">JP</span>
-                </div>
-            </header>
-
-            <!-- Auth Screen -->
-            <section class="auth-screen">
-                <h2>Login</h2>
-                <form id="login-form">
-                    <div class="form-row">
-                        <label>Email:</label>
-                        <input type="email" id="login-email" required>
-                    </div>
-                    <div class="form-row">
-                        <label>Password:</label>
-                        <input type="password" id="login-password" required>
-                    </div>
-                    <button type="submit" class="btn" id="login-btn">Sign In</button>
-                    <div id="login-error" style="color: var(--error-red); margin-top: 10px; display: none;">Invalid credentials</div>
-                </form>
-                <div class="divider">or</div>
-                <button class="btn" onclick="window.location.href='register.html'">Create Account</button>
-            </section>
-        </main>
-    </div>
-
-    <script>
-        // Login form handler
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-            
-            // Send to API
-            const response = await fetch('/api/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ email, password })
-            });
-            
-            const data = await response.json();
-            
-            if (response.ok) {
-                // Login successful - cookie set, redirect to dashboard
-                window.location.href = '/';
-            } else {
-                // Show error
-                document.getElementById('login-error').style.display = 'block';
-            }
-        });
-    </script>
+<body class="auth">
+    <button type="button" class="icon-button theme-corner" data-theme-toggle aria-label="Switch light or dark theme" title="Light / Dark">
+        <span class="show-dark" data-icon="sun"></span><span class="show-light" data-icon="moon"></span>
+    </button>
+    <main class="auth-box">
+        <section class="auth-brand">
+            <span class="plane" data-icon="logo"></span>
+            <h1>LifePilot</h1>
+            <p>Your day, on course.</p>
+            <ul>
+                <li><span data-icon="check"></span>Tasks and streaks</li>
+                <li><span data-icon="pulse"></span>Water, sleep, study, workout</li>
+                <li><span data-icon="chart"></span>Weekly analytics</li>
+            </ul>
+        </section>
+        <section class="auth-panel">
+            <h2>Welcome back</h2>
+            <p>Log in to continue your journey.</p>
+            <form id="login-form">
+                <label>Email <input type="email" name="email" maxlength="100" autocomplete="email" required></label>
+                <label>Password <input type="password" name="password" maxlength="128" autocomplete="current-password" required></label>
+                <button type="submit">Log In</button>
+                <p class="message" id="auth-message" role="status"></p>
+            </form>
+            <p>New here? <a href="/register.html">Create an account</a></p>
+        </section>
+    </main>
+    <script src="/assets/icons.js"></script>
+    <script src="/assets/auth.js"></script>
 </body>
 </html>
