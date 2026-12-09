@@ -4,9 +4,8 @@
     const root = document.documentElement;
     let saved = null;
     try { saved = localStorage.getItem(KEY); } catch (error) { /* storage illa */ }
-    const systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
     root.dataset.theme = saved === 'light' || saved === 'dark'
-        ? saved : (systemLight ? 'light' : 'dark');
+        ? saved : 'light';
 
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-theme-toggle]').forEach(button => {
